@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Charts | Student Sleep Survey</title>
+    <!-- This same stylesheet is used by all four pages. -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Student Sleep Survey</h1>
+    <p>CS 111 – Project 03 [Jaxden Wims]</p>
+    <!-- Keep this navigation menu on every page. -->
+    <p>
+        <a href="index.html">Home</a> |
+        <a href="analysis.html">Data and Analysis</a> |
+        <a href="charts.html">Charts</a> |
+        <a href="results.html">Results and Conclusions</a>
+    </p>
+    <hr>
+
+    <h2>Survey Charts</h2>
+    <p>These three charts summarize the survey results (30 responses). The chart values are entered manually in the JavaScript code.</p>
+
+    <!-- Load the Chart.js library before creating any charts. -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <h3>Sleep Hours by Bedtime</h3>
+    <p>Average hours of sleep for each bedtime range.</p>
+
+    <canvas width="500" height="240" id="bedtimeChart" role="img" aria-label="Average hours of sleep for each bedtime range.">Average hours of sleep for each bedtime range.</canvas>
+
+    <script>
+        // Chart 1: Bar chart. Averages calculated from the dataset (number of students in each group shown in labels).
+        new Chart(document.getElementById('bedtimeChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Before 10 PM (4)', '10 PM – 12 AM (10)', '12:01 – 2 AM (12)', 'After 2:01 AM (4)'],
+                datasets: [{
+                    label: 'Average Hours of Sleep',
+                    data: [8.50, 7.65, 6.33, 5.25],
+                    backgroundColor: '#3276a8'
+                }]
+            },
+            options: {
+                // Use the width and height specified in the canvas tag.
+                responsive: false,
+                plugins: {
+                    title: { display: true, text: 'Average Sleep Hours by Bedtime' },
+                    legend: { display: false }
+                },
+                scales: { y: { beginAtZero: true, title: { display: true, text: 'Hours of Sleep' } } }
+            }
+        });
+    </script>
+
+    <h3>Screen Use Before Bed</h3>
+    <p>Average minutes to fall asleep for students who did and did not use a screen in the 30 minutes before bed.</p>
+
+    <canvas width="500" height="240" id="screenChart" role="img" aria-label="Average minutes to fall asleep by screen use before bed.">Average minutes to fall asleep by screen use before bed.</canvas>
+
+    <script>
+        // Chart 2: Bar chart. Labels and data must be in the same order.
+        new Chart(document.getElementById('screenChart'), {
+            type: 'bar',
+            data: {
+                labels: ['No Screen (9)', 'Screen (21)'],
+                datasets: [{
+                    label: 'Average Minutes to Fall Asleep',
+                    data: [12.8, 30.3],
+                    backgroundColor: ['#3276a8', '#e39842']
+                }]
+            },
+            options: {
+                // Use the width and height specified in the canvas tag.
+                responsive: false,
+                plugins: {
+                    title: { display: true, text: 'Minutes to Fall Asleep by Screen Use' },
+                    legend: { display: false }
+                },
+                scales: { y: { beginAtZero: true, title: { display: true, text: 'Minutes' } } }
+            }
+        });
+    </script>
+
+    <h3>Caffeine and Morning Alertness</h3>
+    <p>Average hours until fully alert by number of caffeinated drinks the day before.</p>
+
+    <canvas width="500" height="240" id="caffeineChart" role="img" aria-label="Average hours until fully alert by number of caffeinated drinks.">Average hours until fully alert by number of caffeinated drinks.</canvas>
+
+    <script>
+        // Chart 3: Bar chart using averages calculated from the dataset.
+        new Chart(document.getElementById('caffeineChart'), {
+            type: 'bar',
+            data: {
+                labels: ['0 Drinks (12)', '1 Drink (8)', '2 Drinks (7)', '3 Drinks (3)'],
+                datasets: [{
+                    label: 'Average Hours Until Fully Alert',
+                    data: [0.68, 1.38, 1.14, 1.67],
+                    backgroundColor: '#3276a8'
+                }]
+            },
+            options: {
+                // Use the width and height specified in the canvas tag.
+                responsive: false,
+                plugins: {
+                    title: { display: true, text: 'Hours Until Fully Alert by Caffeine' },
+                    legend: { display: false }
+                },
+                scales: { y: { beginAtZero: true, title: { display: true, text: 'Hours Until Fully Alert' } } }
+            }
+        });
+    </script>
+
+    <hr>
+    <p>Survey data: 7 actual responses and 23 AI-generated responses.</p>
+</body>
+</html>
