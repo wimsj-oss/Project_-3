@@ -1,7 +1,7 @@
 html {
-	background-image: urls("space.jpg");
+	background-image: url("space.jpg");
 	background-size:cover;
-	background-postion:center;
+	background-position:center;
 	background-attachment:fixed;
 }	
 body {
@@ -13,21 +13,22 @@ body {
     line-height: 1.5;
 	max-width: 900px;
 	padding: 30px;
+	border-radius: 12px;
 
 }
 
 h1 {
-    color: #243f58;
+    color: lightskyblue;
     text-align: center;
 }
 
 h2 {
-    color: #243f58;
-    border-bottom: 1px solid #ccd6df;
+    color: lightskyblue;
+    border-bottom: 1px solid steelblue;
 }
 
 h3 {
-    color: #243f58;
+    color: lightskyblue;
 }
 
 p {
@@ -39,7 +40,7 @@ li {
 }
 
 a {
-    color: #175b92;
+    color: sandybrown;
 }
 
 /* Keep charts within the page on smaller screens. */
