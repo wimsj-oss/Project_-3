@@ -1,12 +1,19 @@
-/* This stylesheet is used by all four web pages. */
-/* Change the colors, font sizes, and spacing to customize your site. */
+html {
+	background-image: urls("space.jpg");
+	background-size:cover;
+	background-postion:center;
+	background-attachment:fixed;
+}	
 body {
-    background-color: #f4f6f8;
-    color: #243447;
+    background-color: color-mix(in srgb, black 75%, transparent);
+    color: whitesmoke;
     font-family: Arial, sans-serif;
-    font-size: 16px;
-    margin: 30px;
+    font-size: 18px;
+    margin: 30px auto;
     line-height: 1.5;
+	max-width: 900px;
+	padding: 30px;
+
 }
 
 h1 {
